@@ -64,7 +64,7 @@ def login(username, password):
         conn.commit()
         conn.close()
         log_event("LOGIN_SUCCESS")
-        return True, "Login successful!"
+        return True, "\nLogin successful -- Vault unlocked!\n"
 
 
     attempts += 1
@@ -82,4 +82,4 @@ def login(username, password):
     conn.close()
 
     log_event("FAILED_LOGIN")
-    return False, "Invalid password!"
+    return False, "\nInvalid password!\n"
